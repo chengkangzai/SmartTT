@@ -1,9 +1,11 @@
 <?php
 
+use App\Filament\Resources\ActivityResource;
+
 return [
 
     'resource' => [
-        'filament-resource' => \App\Filament\Resources\ActivityResource::class,
+        'filament-resource' => ActivityResource::class,
         'group' => null,
         'sort' => null,
     ],

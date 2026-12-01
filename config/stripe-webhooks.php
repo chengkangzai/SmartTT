@@ -1,5 +1,9 @@
 <?php
 
+use App\Jobs\StripeWebhooks\ChargeSucceededJob;
+use Spatie\StripeWebhooks\StripeWebhookProfile;
+use Spatie\WebhookClient\Models\WebhookCall;
+
 return [
     /*
      * Stripe will sign each webhook using a secret. You can find the used secret at the
@@ -15,19 +19,19 @@ return [
      * https://stripe.com/docs/api#event_types.
      */
     'jobs' => [
-        'charge_succeeded' => \App\Jobs\StripeWebhooks\ChargeSucceededJob::class,
+        'charge_succeeded' => ChargeSucceededJob::class,
     ],
 
     /*
      * The classname of the model to be used. The class should equal or extend
      * Spatie\WebhookClient\Models\WebhookCall.
      */
-    'model' => \Spatie\WebhookClient\Models\WebhookCall::class,
+    'model' => WebhookCall::class,
 
     /**
      * This class determines if the webhook call should be stored and processed.
      */
-    'profile' => \Spatie\StripeWebhooks\StripeWebhookProfile::class,
+    'profile' => StripeWebhookProfile::class,
 
     /*
      * When disabled, the package will not verify if the signature is valid.
