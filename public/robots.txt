@@ -1,2 +1,18 @@
+# Crawlers with no value for this app; each visit wakes it from hibernation.
+User-agent: SofoWorldBot
+User-agent: PipericBot
+User-agent: AgentTrustBot
+User-agent: AwarioBot
+User-agent: PetalBot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: Bytespider
+User-agent: DataForSeoBot
+User-agent: BLEXBot
+User-agent: Amazonbot
+Disallow: /
+
 User-agent: *
 Disallow:
