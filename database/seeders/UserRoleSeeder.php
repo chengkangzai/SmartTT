@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -12,10 +13,12 @@ class UserRoleSeeder extends Seeder
 {
     public function run()
     {
+        $password = Str::random(20);
+
         $superAdmin = User::create([
             'name' => 'Super Admin',
             'email' => 'admin@admin.com',
-            'password' => Hash::make('P@$$w0rd'),
+            'password' => Hash::make($password),
         ]);
         $role = Role::create(['name' => 'Super Admin'])->givePermissionTo(Permission::all());
         $role->users()->attach($superAdmin);
@@ -23,7 +26,7 @@ class UserRoleSeeder extends Seeder
         $manager = User::create([
             'name' => 'Manager',
             'email' => 'manager@manager.com',
-            'password' => Hash::make('P@$$w0rd'),
+            'password' => Hash::make($password),
         ]);
         Role::create(['name' => 'Manager'])
             ->syncPermissions([
@@ -47,7 +50,7 @@ class UserRoleSeeder extends Seeder
         $staff = User::create([
             'name' => 'Staff',
             'email' => 'staff@staff.com',
-            'password' => Hash::make('P@$$w0rd'),
+            'password' => Hash::make($password),
         ]);
 
         Role::create(['name' => 'Staff'])
@@ -70,7 +73,7 @@ class UserRoleSeeder extends Seeder
         $customer = User::create([
             'name' => 'Customer',
             'email' => 'customer@customer.com',
-            'password' => Hash::make('P@$$w0rd'),
+            'password' => Hash::make($password),
         ]);
         Role::create(['name' => 'Customer'])
             ->syncPermissions([
@@ -84,5 +87,7 @@ class UserRoleSeeder extends Seeder
             ])
             ->users()
             ->attach($customer);
+
+        $this->command?->warn("Password for the seeded accounts: {$password}");
     }
 }
