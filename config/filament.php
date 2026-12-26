@@ -1,5 +1,10 @@
 <?php
 
+use App\Filament\Widgets\LatestOrders;
+use App\Filament\Widgets\LatestUser;
+use App\Filament\Widgets\StatsOverview;
+use App\Http\Middleware\Locale;
+use Filament\AvatarProviders\UiAvatarsProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Http\Middleware\MirrorConfigToSubpackages;
@@ -12,6 +17,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use JeffGreco13\FilamentBreezy\Http\Livewire\Auth\Login;
 
 return [
 
@@ -88,7 +94,7 @@ return [
         'guard' => env('FILAMENT_AUTH_GUARD', 'web'),
         'pages' => [
             //            'login' => \Filament\Http\Livewire\Auth\Login::class,
-            'login' => \JeffGreco13\FilamentBreezy\Http\Livewire\Auth\Login::class,
+            'login' => Login::class,
 
         ],
     ],
@@ -141,9 +147,9 @@ return [
         'namespace' => 'App\\Filament\\Widgets',
         'path' => app_path('Filament/Widgets'),
         'register' => [
-            \App\Filament\Widgets\StatsOverview::class,
-            \App\Filament\Widgets\LatestOrders::class,
-            \App\Filament\Widgets\LatestUser::class,
+            StatsOverview::class,
+            LatestOrders::class,
+            LatestUser::class,
             //            Widgets\AccountWidget::class,
             //            Widgets\FilamentInfoWidget::class,
         ],
@@ -240,7 +246,7 @@ return [
     |
     */
 
-    'default_avatar_provider' => \Filament\AvatarProviders\UiAvatarsProvider::class,
+    'default_avatar_provider' => UiAvatarsProvider::class,
 
     /*
     |--------------------------------------------------------------------------
@@ -293,7 +299,7 @@ return [
             SubstituteBindings::class,
             DispatchServingFilamentEvent::class,
             MirrorConfigToSubpackages::class,
-            \App\Http\Middleware\Locale::class,
+            Locale::class,
         ],
     ],
 
