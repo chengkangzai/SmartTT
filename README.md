@@ -77,6 +77,8 @@ php artisan migrate --seed
 php artisan queue:work
 ```
 
+Seeding prints a new random password for the starter accounts. Copy it, as it is not shown again.
+
 8. Server the application
 
 ```shell
